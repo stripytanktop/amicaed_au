@@ -1,6 +1,6 @@
 /* AmicaEd Literacy Builder | playful layer. Loads AFTER shell.css; overrides tokens + styling only.
    Drop Fredoka + Nunito .woff2 files in /fonts (OFL licence); until then it falls back to Atkinson. */
-@font-face{font-family:"Fredoka";src:url("../fonts/fredoka-bold.woff2") format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"Fredoka";src:url("../fonts/fredoka-regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Nunito";src:url("../fonts/nunito-regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Nunito";src:url("../fonts/nunito-bold.woff2") format("woff2");font-weight:700;font-display:swap}
 
