@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>AmicaEd Literacy Builder – Free web preview</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="shared/shell.css">
+  <link rel="stylesheet" href="shared/playful.css">
+  <link rel="stylesheet" href="preview/preview.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- 1. SPLASH SCREEN -->
+    <section id="splash" class="screen">
+      <div class="splash-inner">
+        <img src="assets/amicaed-mark.svg" alt="AmicaEd" class="splash-mark">
+        <div class="splash-title" aria-label="AmicaEd Literacy Builder">
+          <span class="hero-tile" style="--i:0">Words</span>
+          <span class="hero-tile" style="--i:1">Sentences</span>
+          <span class="hero-tile" style="--i:2">Stories</span>
+          <span class="hero-stop" aria-hidden="true"></span>
+        </div>
+      </div>
+      <img src="assets/amicaed-logo.svg" alt="AmicaEd" class="splash-wordmark">
+    </section>
+
+    <!-- 2. SUITE PILLAR PICKER -->
+    <section id="suite-home" class="screen" hidden>
+      <header class="bar">
+        <img src="assets/amicaed-mark.svg" alt="AmicaEd" class="bar-mark">
+        <span class="bar-title">AmicaEd Literacy Builder</span>
+        <div class="bar-spacer"></div>
+        <button type="button" id="suite-help-btn" class="icon-btn" aria-label="How it works">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
+        <button type="button" id="suite-settings-btn" class="icon-btn" aria-label="Teacher settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        </button>
+      </header>
+      <main class="home-body">
+        <div class="suite-title-row">
+          <h1 class="screen-title">Choose a builder</h1>
+          <button type="button" id="suite-listen-btn" class="btn-secondary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg>
+            <span>Listen</span>
+          </button>
+        </div>
+        <button type="button" id="continue-btn" class="continue-btn" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <span class="continue-text">
+            <span class="continue-label">Continue</span>
+            <span id="continue-detail" class="continue-detail"></span>
+          </span>
+        </button>
+        <ul id="pillars" class="pillars">
+          <li>
+            <button type="button" class="level-btn pillar-btn" data-module="words">
+              <span class="level-name">Word Build & Type</span>
+              <span class="level-focus">Sounds, letters and spelling</span>
+              <span class="level-range">Levels 1–7</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="level-btn pillar-btn" data-module="sentences">
+              <span class="level-name">Sentence Build & Type</span>
+              <span class="level-focus">Word order, capitals and punctuation</span>
+              <span class="level-range">Levels 1–7</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="level-btn pillar-btn" data-module="stories">
+              <span class="level-name">Story Builder</span>
+              <span class="level-focus">Build stories with choices and stickers</span>
+              <span class="level-range">Levels 1–7</span>
+            </button>
+          </li>
+        </ul>
+      </main>
+    </section>
+
+    <!-- 3. LEVEL PICKER HOME -->
+    <section id="home" class="screen" hidden>
+      <header class="bar">
+        <button type="button" id="suite-back-btn" class="btn-secondary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>Builders</span>
+        </button>
+        <img src="assets/amicaed-mark.svg" alt="AmicaEd" class="bar-mark">
+        <span id="module-bar-title" class="bar-title">Sentence Builder</span>
+        <div class="bar-spacer"></div>
+        <button type="button" id="help-btn" class="icon-btn" aria-label="How it works">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
+        <button type="button" id="settings-btn" class="icon-btn" aria-label="Teacher settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        </button>
+      </header>
+      <main class="home-body">
+        <h1 class="screen-title">Choose a level</h1>
+        <ul id="levels" class="levels"></ul>
+      </main>
+    </section>
+
+    <!-- 4. ACTIVE BUILDER SCREEN -->
+    <section id="builder" class="screen" hidden>
+      <header class="bar">
+        <button type="button" id="back-btn" class="btn-secondary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          <span class="label">Levels</span>
+        </button>
+        <span id="level-title" class="level-chip" tabindex="-1">Level 1</span>
+        <span id="custom-flag" class="custom-flag" hidden>Your sentences</span>
+        <div class="bar-spacer"></div>
+        <button type="button" id="sound-btn" class="btn-audio" aria-pressed="true"></button>
+        <button type="button" id="new-btn" class="btn-secondary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+          <span class="label">New sentence</span>
+        </button>
+      </header>
+
+      <!-- Step 1: Build -->
+      <main id="step-build" class="build-body">
+        <p id="build-prompt" class="step-label">Drag (or tap) the words onto the lines in order</p>
+        <div id="word-bank" class="word-bank" aria-label="Word bank"></div>
+        <div id="slots-area" class="slots-area" aria-label="Sentence lines"></div>
+        <div class="action-row">
+          <div id="feedback-msg" class="feedback-msg" role="status" aria-live="polite"></div>
+          <button type="button" id="check-order-btn" class="btn-primary">Check sentence</button>
+        </div>
+      </main>
+
+      <!-- Step 2: Type -->
+      <main id="step-type" class="type-body" hidden>
+        <p class="step-label type-label">Now you type it!</p>
+        <div id="model-card" class="model-card" data-size="l">
+          <p id="model-sentence" class="model-sentence"></p>
+          <button type="button" id="hear-btn" class="btn-secondary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg>
+            <span>Listen</span>
+          </button>
+        </div>
+        <div class="typing-row">
+          <input type="text" id="typing-input" class="typing-input"
+                 placeholder="Type here..."
+                 autocorrect="off" autocapitalize="off" spellcheck="false" autocomplete="off">
+          <button type="button" id="check-typing-btn" class="btn-success">Check</button>
+        </div>
+        <div class="action-row">
+          <div id="typing-feedback" class="feedback-msg" role="status" aria-live="polite"></div>
+          <button type="button" id="next-btn" class="btn-primary" hidden>Keep going</button>
+        </div>
+      </main>
+    </section>
+
+    <!-- 5. VISUAL WALKTHROUGH OVERLAY -->
+    <div id="tour" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="tour-heading">
+      <div class="card tour-card">
+        <div class="mascot tour-mascot" aria-hidden="true">🦉</div>
+        <div id="tour-count" class="tour-count">1 of 4</div>
+
+        <!-- Slide 1: Three Builders -->
+        <div class="tour-slide">
+          <div class="tour-visual" aria-hidden="true">
+            <svg viewBox="0 0 360 110">
+              <rect x="8" y="12" width="106" height="86" rx="20" fill="#FFE9E4" stroke="#FF7A6B" stroke-width="4"/>
+              <text x="61" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#0B2E63">Words</text>
+              <circle cx="45" cy="72" r="6" fill="#FF7A6B"/><circle cx="63" cy="72" r="6" fill="#FF7A6B"/><rect x="75" y="67" width="20" height="10" rx="5" fill="#FF7A6B"/>
+              <rect x="127" y="12" width="106" height="86" rx="20" fill="#E3F0FF" stroke="#1A5FB4" stroke-width="4"/>
+              <text x="180" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#0B2E63">Sentences</text>
+              <rect x="145" y="64" width="32" height="16" rx="6" fill="#fff" stroke="#1A5FB4" stroke-width="2.5"/>
+              <rect x="183" y="64" width="32" height="16" rx="6" fill="#fff" stroke="#1A5FB4" stroke-width="2.5"/>
+              <rect x="246" y="12" width="106" height="86" rx="20" fill="#ECE6FF" stroke="#6B4FD6" stroke-width="4"/>
+              <text x="299" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#0B2E63">Stories</text>
+              <polygon points="299,58 303.5,68 314,69 306,76 308.5,87 299,81 289.5,87 292,76 284,69 294.5,68" fill="#FFC233" stroke="#D99A00" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h2 id="tour-heading">Welcome!</h2>
+          <p>Practise building words, sentences and stories. Listen as you learn.</p>
+        </div>
+
+        <!-- Slide 2: Drag or Tap in Order -->
+        <div class="tour-slide" hidden>
+          <div class="tour-visual" aria-hidden="true">
+            <svg viewBox="0 0 360 110">
+              <rect x="38" y="10" width="76" height="34" rx="10" fill="#FFFFFF" stroke="#0B2E63" stroke-width="3"/>
+              <text x="76" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#0B2E63">dog</text>
+
+              <rect x="142" y="10" width="76" height="34" rx="10" fill="#FFFFFF" stroke="#0B2E63" stroke-width="3"/>
+              <text x="180" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#0B2E63">The</text>
+
+              <rect x="246" y="10" width="76" height="34" rx="10" fill="#FFFFFF" stroke="#0B2E63" stroke-width="3"/>
+              <text x="284" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#0B2E63">ran.</text>
+
+              <path d="M165 44 Q110 58 84 66" fill="none" stroke="#12A89D" stroke-width="3" stroke-linecap="round"/>
+              <polygon points="80,68 90,60 91,71" fill="#12A89D"/>
+
+              <rect x="38" y="68" width="76" height="34" rx="10" fill="#D6F3EE" stroke="#12A89D" stroke-width="2.5" stroke-dasharray="6,4"/>
+              <rect x="142" y="68" width="76" height="34" rx="10" fill="#FFFFFF" stroke="#0B2E63" stroke-width="2.5" stroke-dasharray="6,4"/>
+              <rect x="246" y="68" width="76" height="34" rx="10" fill="#FFFFFF" stroke="#0B2E63" stroke-width="2.5" stroke-dasharray="6,4"/>
+            </svg>
+          </div>
+          <h2>Put tiles in order</h2>
+          <p>Drag a tile onto a line, or tap it and it jumps to the next free spot.</p>
+        </div>
+
+        <!-- Slide 3: Green Ticks vs Gold Try-Again -->
+        <div class="tour-slide" hidden>
+          <div class="tour-visual" aria-hidden="true">
+            <svg viewBox="0 0 360 110">
+              <rect x="44" y="34" width="110" height="44" rx="12" fill="#D6F3EE" stroke="#0C7C74" stroke-width="3"/>
+              <text x="90" y="62" text-anchor="middle" font-size="18" font-weight="700" fill="#0C7C74">The</text>
+              <circle cx="144" cy="36" r="13" fill="#0C7C74"/>
+              <path d="M138 36 L142 40 L150 31" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <rect x="206" y="34" width="110" height="44" rx="12" fill="#FFF1C9" stroke="#8A5600" stroke-width="3"/>
+              <text x="261" y="62" text-anchor="middle" font-size="18" font-weight="700" fill="#8A5600">ran.</text>
+              <path d="M294 26 C306 16 318 22 314 34" fill="none" stroke="#8A5600" stroke-width="3" stroke-linecap="round"/>
+              <polygon points="290,28 296,20 300,29" fill="#8A5600"/>
+            </svg>
+          </div>
+          <h2>Check your work</h2>
+          <p>Ticks mean right. Yellow tiles bounce back so you can try again.</p>
+        </div>
+
+        <!-- Slide 4: Type & Decorate Stories (Mini Book Page + Puppy Sticker + Save picture) -->
+        <div class="tour-slide" hidden>
+          <div class="tour-visual" aria-hidden="true">
+            <svg viewBox="0 0 380 124">
+              <!-- Left: Typing step -->
+              <rect x="8" y="18" width="180" height="36" rx="10" fill="#0C7C74"/>
+              <text x="98" y="41" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="14">The dog ran.</text>
+              <rect x="8" y="64" width="180" height="38" rx="10" fill="#FFFFFF" stroke="#0B2E63" stroke-width="2.5"/>
+              <text x="20" y="88" fill="#0B2E63" font-weight="700" font-size="14">The dog ran.|</text>
+
+              <!-- Right: Mini Storybook Page + Puppy Sticker + Save picture -->
+              <rect x="204" y="10" width="168" height="72" rx="10" fill="#FFFFFF" stroke="#0B2E63" stroke-width="2"/>
+              <text x="216" y="29" fill="#0B2E63" font-weight="700" font-size="11">My Story</text>
+              <line x1="216" y1="34" x2="360" y2="34" stroke="#D6F3EE" stroke-width="2"/>
+              <text x="216" y="52" fill="#0B2E63" font-weight="700" font-size="11">The dog ran.</text>
+
+              <!-- Mini Puppy Sticker matching story-stickers.js -->
+              <g transform="translate(314, 36) scale(0.46)">
+                <ellipse cx="26" cy="46" rx="10" ry="18" fill="#8C583A"/>
+                <ellipse cx="74" cy="46" rx="10" ry="18" fill="#8C583A"/>
+                <circle cx="50" cy="50" r="24" fill="#C68B59"/>
+                <circle cx="41" cy="46" r="4" fill="#0B2E63"/>
+                <circle cx="59" cy="46" r="4" fill="#0B2E63"/>
+                <ellipse cx="50" cy="56" rx="6" ry="4" fill="#0B2E63"/>
+              </g>
+
+              <!-- Matching Save picture button -->
+              <rect x="204" y="88" width="114" height="28" rx="9" fill="#FFF0D6" stroke="#0B2E63" stroke-width="2"/>
+              <path d="M218 100 v5 h9 v-5 M222.5 96 v6.5 M219.5 100 l3 3 l3 -3" fill="none" stroke="#0B2E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="272" y="106" text-anchor="middle" fill="#0B2E63" font-weight="700" font-size="11">Save picture</text>
+            </svg>
+          </div>
+          <h2>Build and create</h2>
+          <p>Build your story, then decorate it with stickers and save it!</p>
+        </div>
+
+        <div class="tour-actions">
+          <button type="button" id="tour-skip" class="btn-text">Skip</button>
+          <div id="tour-dots" class="tour-dots" aria-hidden="true">
+            <i class="on"></i><i></i><i></i><i></i>
+          </div>
+          <div class="tour-nav">
+            <button type="button" id="tour-back" class="btn-secondary" hidden>Back</button>
+            <button type="button" id="tour-next" class="btn-primary">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. TEACHER MATH GATE -->
+    <div id="gate" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="gate-heading">
+      <div class="card gate-card">
+        <h2 id="gate-heading">Teachers only</h2>
+        <p>Settings are for teachers. To continue, answer this question:</p>
+        <p id="gate-question" class="gate-question"></p>
+        <input type="number" inputmode="numeric" id="gate-input" class="gate-input"
+               autocorrect="off" autocapitalize="off" spellcheck="false" autocomplete="off">
+        <div id="gate-status" class="gate-status" role="status" aria-live="polite"></div>
+        <div class="gate-actions">
+          <button type="button" id="gate-cancel" class="btn-secondary">Cancel</button>
+          <button type="button" id="gate-ok" class="btn-primary">Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. TEACHER SETTINGS SHEET -->
+    <section id="settings" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="settings-heading">
+      <header class="bar">
+        <h2 id="settings-heading" class="sheet-title">Settings</h2>
+        <div class="bar-spacer"></div>
+        <button type="button" id="settings-done" class="btn-primary">Done</button>
+      </header>
+      <div class="sheet-body">
+        <div class="settings-grid">
+          <div class="setting-card">
+            <h3>Classroom modules</h3>
+            <p class="hint" style="margin-top:0;margin-bottom:10px;">Hide modules you don't need for your year level. If only one is selected, the app opens straight into it.</p>
+            <div class="module-toggles">
+              <label class="module-check"><input type="checkbox" class="mod-toggle" data-module="words" checked> Word Builder</label>
+              <label class="module-check"><input type="checkbox" class="mod-toggle" data-module="sentences" checked> Sentence Builder</label>
+              <label class="module-check"><input type="checkbox" class="mod-toggle" data-module="stories" checked> Story Builder</label>
+            </div>
+
+            <h3 class="gap-top">Sound</h3>
+            <button type="button" id="audio-switch" class="switch" role="switch" aria-checked="true">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span>Read words and sentences aloud</span>
+            </button>
+            <button type="button" id="praise-switch" class="switch" role="switch" aria-checked="true">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span>Praise voices in Word Builder (&ldquo;Well done!&rdquo;)</span>
+            </button>
+
+            <h3 class="gap-top">Reading voice</h3>
+            <div class="voice-controls">
+              <select id="voice-select" aria-label="Reading voice"></select>
+              <button type="button" id="voice-test-btn" class="btn-secondary">Hear it</button>
+            </div>
+            <span class="hint">Only voices installed on this iPad are listed. To add more: Settings → Accessibility → Spoken Content → Voices.</span>
+          </div>
+
+          <div class="setting-card">
+            <h3>Your own sentences</h3>
+            <select id="edit-level" aria-label="Select level to edit"></select>
+            <span class="hint">One sentence per line. They replace that level's sentences until you reset.</span>
+            <textarea id="sentence-list" aria-label="Custom sentences"></textarea>
+            <div class="teacher-actions">
+              <button type="button" id="use-custom-btn" class="btn-primary">Use my sentences</button>
+              <button type="button" id="reset-btn" class="btn-secondary">Reset this level</button>
+            </div>
+            <div id="teacher-status" class="teacher-status" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="setting-card about-card">
+            <img src="assets/amicaed-logo.svg" alt="AmicaEd" class="about-logo">
+            <p class="about-line"><strong>AmicaEd Literacy Builder</strong> · Version <span id="app-version"></span></p>
+            <p class="about-line">© 2026 AmicaEd. All rights reserved.</p>
+            <p class="about-line">Support: <a href="mailto:support@amicaed.com.au">support@amicaed.com.au</a></p>
+            <p class="hint">This app doesn't collect any student information. Teacher sentences, class nicknames, stars and settings stay on this device.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="preview/preview-config.js"></script>
+  <script src="shared/shell.js"></script>
+  <script src="sentences/sentences.js"></script>
+  <script src="sentences/sentence-engine.js"></script>
+  <script src="words/words.js"></script>
+  <script src="words/word-engine.js"></script>
+  <script src="stories/stories-l1-2.js"></script>
+  <script src="stories/stories-l3-4.js"></script>
+  <script src="stories/stories.js"></script>
+  <script src="stories/story-stickers.js"></script>
+  <script src="stories/story-engine.js"></script>
+  <script src="assets/avatars/avatars.config.js"></script>
+  <script src="shared/class.js"></script>
+  <script src="shared/playful.js"></script>
+  <script src="shared/host.js"></script>
+  
+  <script src="shared/host-ui.js"></script>
+  <script src="shared/suite-home.js"></script>
+
+  <script src="preview/preview.js"></script>
+</body>
+</html>
