@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+<title id="title">Word Builder</title>
+<desc id="desc">Three colourful flat letter tiles arranged playfully, with small accent marks.</desc>
+<g stroke="#17345F" stroke-width="7" stroke-linejoin="round">
+  <g transform="rotate(-9 83 91)">
+    <rect x="34" y="42" width="96" height="96" rx="18" fill="#F8C943"/>
+    <text x="82" y="111" text-anchor="middle" font-family="Arial,sans-serif" font-size="62" font-weight="800" fill="#17345F" stroke="none">A</text>
+  </g>
+  <g transform="rotate(-7 83 174)">
+    <rect x="34" y="132" width="96" height="96" rx="18" fill="#55A9E8"/>
+    <text x="82" y="201" text-anchor="middle" font-family="Arial,sans-serif" font-size="62" font-weight="800" fill="#FFFFFF" stroke="none">B</text>
+  </g>
+  <g transform="rotate(8 174 174)">
+    <rect x="126" y="132" width="96" height="96" rx="18" fill="#F47770"/>
+    <text x="174" y="201" text-anchor="middle" font-family="Arial,sans-serif" font-size="62" font-weight="800" fill="#FFFFFF" stroke="none">C</text>
+  </g>
+</g>
+<g fill="none" stroke="#E8A91E" stroke-width="9" stroke-linecap="round">
+  <path d="M160 35l9-18M184 48l17-10"/>
+</g>
+<circle cx="214" cy="72" r="5" fill="#E8A91E"/>
+</svg>

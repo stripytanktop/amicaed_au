@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+<title id="title">Story Builder</title><desc id="desc">An open storybook with a magical star and a speech bubble.</desc>
+<defs>
+ <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B7A0F4"/><stop offset="1" stop-color="#7554CE"/></linearGradient>
+ <linearGradient id="pages" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFFDF6"/><stop offset="1" stop-color="#EADFCB"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#17345F" flood-opacity=".2"/></filter>
+</defs>
+<g filter="url(#shadow)" stroke="#17345F" stroke-width="5" stroke-linejoin="round">
+ <path d="M28 94 Q78 76 126 105 L126 215 Q78 186 28 204 Z" fill="url(#cover)"/>
+ <path d="M228 94 Q178 76 130 105 L130 215 Q178 186 228 204 Z" fill="url(#cover)"/>
+ <path d="M39 91 Q83 78 124 105 L124 197 Q82 172 39 188 Z" fill="url(#pages)"/>
+ <path d="M217 91 Q173 78 132 105 L132 197 Q174 172 217 188 Z" fill="url(#pages)"/>
+ <path d="M128 105 L128 215" fill="none" stroke="#D3B989" stroke-width="5"/>
+</g>
+<g fill="none" stroke="#8B7A61" stroke-width="3" stroke-linecap="round" opacity=".75">
+ <path d="M54 111 Q82 105 105 119 M54 127 Q82 121 105 135 M54 143 Q82 137 105 151 M151 119 Q177 105 202 111 M151 135 Q177 121 202 127 M151 151 Q177 137 202 143"/>
+</g>
+<path d="M177 28 l9 20 21 3 -16 14 4 21 -18 -11 -18 11 4 -21 -16 -14 21 -3z" fill="#FFD66E" stroke="#D99B28" stroke-width="4" stroke-linejoin="round"/>
+<path d="M43 53 h47 q12 0 12 12 v13 q0 12 -12 12 H70 l-14 12 2-12 h-15 q-12 0-12-12 V65 q0-12 12-12z" fill="#F28A7C" stroke="#17345F" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="57" cy="72" r="4" fill="#fff"/><circle cx="72" cy="72" r="4" fill="#fff"/><circle cx="87" cy="72" r="4" fill="#fff"/>
+<path d="M220 44 l4 9 10 2 -8 7 2 10 -8 -5 -9 5 2-10 -7-7 10-2z" fill="#9DDC91" stroke="#4D9D5D" stroke-width="3" stroke-linejoin="round"/>
+</svg>
