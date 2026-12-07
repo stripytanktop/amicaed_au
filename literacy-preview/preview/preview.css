@@ -1,0 +1,52 @@
+/* AmicaEd Literacy Builder | free web preview: banner, locked levels, upgrade box */
+:root { --preview-bar-h: 40px; }
+
+.preview-bar {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--preview-bar-h); z-index: 9999;
+  display: flex; align-items: center; gap: 12px; padding: 0 14px;
+  background: #08366C; color: #fff; font: 600 14px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.preview-badge {
+  background: #FFC233; color: #08366C; border-radius: 999px; padding: 3px 10px;
+  font-weight: 800; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
+}
+.preview-text { opacity: .92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.preview-cta {
+  margin-left: auto; flex: none; border: 0; border-radius: 999px; padding: 0 16px; height: 30px; min-height: 0; box-shadow: none; transform: none; cursor: pointer;
+  background: #fff; color: #08366C; font: 800 14px system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.preview-cta:focus-visible, .preview-store:focus-visible, .preview-keep:focus-visible { outline: 3px solid #FFC233; outline-offset: 2px; }
+@media (max-width: 560px) { .preview-text { display: none; } }
+
+/* the app sits under the banner */
+#app {
+  top: calc(var(--vv-top, 0px) + var(--preview-bar-h)) !important;
+  height: calc(var(--vv-h, 100vh) - var(--preview-bar-h)) !important;
+}
+
+/* locked levels: visible, but clearly not part of the preview */
+.levels li .level-btn.level-locked {
+  --card: #98A3B3 !important; --card-edge: #7A8596 !important; --card-tint: #F1F3F6 !important;
+  position: relative; filter: saturate(.55); opacity: .92;
+}
+.level-locked .card-stars { display: none !important; }
+.lock-chip {
+  position: absolute; top: 12px; right: 14px; display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px; background: #08366C; color: #fff;
+  font: 800 12px system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .03em;
+}
+.lock-chip svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* upgrade box */
+.preview-modal { z-index: 10000; }
+.preview-card { max-width: 520px; text-align: center; }
+.preview-card h2 { margin: 0 0 8px; color: #08366C; }
+.preview-card p { margin: 0 0 18px; color: #3C4F69; font-size: 1.1rem; line-height: 1.45; }
+.preview-stores { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 14px; }
+.preview-store {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 190px; min-height: 52px; padding: 10px 20px;
+  border-radius: 14px; background: #08366C; color: #fff; text-decoration: none; font: 800 1.05rem system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.preview-store.disabled { background: #E7EBF1; color: #5B6B82; cursor: default; flex-direction: column; line-height: 1.2; }
+.preview-store small { font-weight: 600; font-size: .8rem; }
+.preview-keep { border: 0; background: none; color: #08366C; font: 700 1rem system-ui, -apple-system, "Segoe UI", sans-serif; text-decoration: underline; cursor: pointer; padding: 8px 12px; }
