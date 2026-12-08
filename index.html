@@ -123,8 +123,44 @@ footer.site a{font-weight:700}
 .shots .shot.soon{background:linear-gradient(135deg,var(--navy),#0b5c8e 60%,var(--teal-ink));color:#fff;font-weight:700;border:0}
 .shots figcaption{margin-top:.55rem;font-size:.95rem;color:var(--muted)}
 @media (max-width:760px){.feature{grid-template-columns:1fr}}
+/* Apps showcase: a bold introduction to the two apps */
+.js .reveal{opacity:0;transform:translateY(32px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .7s ease var(--d,0s),transform .8s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.js .pop{opacity:0;transform:scale(.7) rotate(-8deg)}
+.js .pop.in{opacity:1;transform:none;transition:opacity .5s ease var(--d,0s),transform .9s cubic-bezier(.34,1.56,.64,1) var(--d,0s)}
+.hero-pill{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.75rem;padding:.45rem 1rem .45rem .5rem;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-weight:700;font-size:.98rem}
+.hero-pill:hover{background:rgba(255,255,255,.18)}
+.hero-pill img{width:2.3rem;height:2.3rem;border-radius:22%;background:#fff}
+.hero-pill img+img{margin-left:-.55rem;box-shadow:0 0 0 2px var(--navy)}
+.hero-pill .arrow{color:var(--amber)}
+.showcase{position:relative;overflow:hidden;background:radial-gradient(1100px 520px at 50% -10%,#0f4d8f 0%,var(--navy) 60%,#052a56 100%);color:#fff;padding:clamp(3.5rem,9vw,6.5rem) 0}
+.showcase .wrap{position:relative;z-index:1;text-align:center}
+.showcase :focus-visible{outline-color:#fff}
+.showcase .eyebrow{display:inline-block;margin:0 0 1rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;color:var(--navy);background:var(--amber);border-radius:999px;padding:.3rem .9rem}
+.showcase h2{font-size:clamp(2rem,5.4vw,3.4rem);font-weight:800;line-height:1.1;max-width:18em;margin:0 auto;text-wrap:balance}
+.showcase .lede{max-width:40rem;margin:1.1rem auto 0;font-size:1.15rem;color:#dbe8f6}
+.app-cards{list-style:none;margin:clamp(2.25rem,6vw,3.5rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:clamp(1.25rem,3vw,2rem);max-width:56rem;margin-inline:auto}
+.app-card{display:flex;flex-direction:column;align-items:center;gap:.9rem;padding:clamp(1.5rem,4vw,2.25rem) 1.5rem 1.75rem;border-radius:28px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(2px)}
+.app-icon{display:block;width:clamp(8.5rem,22vw,11.5rem);height:auto;aspect-ratio:1;border-radius:22.5%;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.4);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.app-card:hover .app-icon{transform:rotate(-3deg) scale(1.05)}
+.app-card h3{font-size:1.6rem;font-weight:800;margin:.35rem 0 0}
+.app-card p{margin:0;color:#dbe8f6;max-width:20rem}
+.app-card .soon{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin-top:.2rem}
+.app-card .soon span{font-size:.85rem;font-weight:700;padding:.25rem .7rem;border-radius:999px;border:1px solid rgba(255,255,255,.35)}
+.app-card .soon span:first-child{background:var(--amber);border-color:var(--amber);color:var(--navy)}
+.app-card .more{margin-top:.4rem;color:#fff;font-weight:800;text-decoration:none;border-bottom:2px solid var(--amber);padding-bottom:.1rem}
+.app-card .more:hover{color:var(--amber)}
+.floaters span{position:absolute;display:grid;place-items:center;width:clamp(2.6rem,6vw,4.2rem);aspect-ratio:1;border-radius:22%;font-weight:800;font-size:clamp(1.3rem,3vw,2.1rem);color:#fff;opacity:.2;animation:bob 7s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.floaters .a{background:var(--amber);color:var(--navy)}.floaters .b{background:var(--teal)}.floaters .c{background:#fff;color:var(--navy)}
+@keyframes bob{from{transform:translateY(0) rotate(var(--r,-8deg))}to{transform:translateY(-18px) rotate(calc(var(--r,-8deg) * -1))}}
+@media (max-width:640px){.floaters span:nth-child(n+7){display:none}}
+.product-head{display:flex;align-items:center;gap:clamp(.9rem,2.5vw,1.4rem);margin-bottom:.4rem}
+.product-head img{flex:none;width:clamp(4rem,10vw,5.5rem);height:auto;aspect-ratio:1;border-radius:22.5%;background:#fff;box-shadow:0 8px 20px rgba(7,53,107,.25),0 0 0 1px var(--line)}
+.product-head h2{margin:0}
+@media (prefers-reduced-motion:reduce){.js .reveal,.js .pop{opacity:1;transform:none;transition:none}.floaters span{animation:none}.app-card:hover .app-icon{transform:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<script>document.documentElement.className+=" js"</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -134,7 +170,7 @@ footer.site a{font-weight:700}
   <nav class="main" aria-label="Main">
     <a href="#tools">Tools</a>
     <a href="#approach">Approach</a>
-    <a href="#activities">Apps</a>
+    <a href="#apps">Apps</a>
     <a href="mailto:support@amicaed.com.au">Contact</a>
     <button class="rs-btn" id="rsBtn" aria-expanded="false" aria-controls="rsPanel" type="button">Reading settings</button>
   </nav>
@@ -160,6 +196,7 @@ footer.site a{font-weight:700}
       <a class="btn" href="#tools">Explore the tools</a>
       <a class="btn ghost" href="#approach">How it works</a>
     </div>
+    <a class="hero-pill" href="#apps"><img src="media/literacy-app-icon.png" alt="" width="32" height="32"><img src="media/numeracy-app-icon.png" alt="" width="32" height="32"><span>New: Literacy Builder and Numeracy Builder apps, coming soon <span class="arrow" aria-hidden="true">&rarr;</span></span></a>
     <p class="note">Planning aids, not prescriptions. Not diagnostic.</p>
   </div>
 </section>
@@ -231,12 +268,37 @@ footer.site a{font-weight:700}
     <p class="disclaimer">These tools support, and do not replace, the professional judgement of teachers and school staff. They do not diagnose, assess or determine provision for any individual student.</p>
   </div>
 </section>
+<section class="showcase" id="apps" aria-labelledby="apps-title">
+  <div class="floaters" aria-hidden="true"><span class="a" style="left:4%;top:14%;--r:-10deg;--d:0s">A</span><span class="b" style="left:11%;top:62%;--r:8deg;--d:1.2s">2</span><span class="c" style="left:3%;top:84%;--r:-6deg;--d:2.1s">B</span><span class="b" style="left:90%;top:10%;--r:9deg;--d:.6s">C</span><span class="a" style="left:94%;top:56%;--r:-9deg;--d:1.8s">5</span><span class="c" style="left:88%;top:82%;--r:7deg;--d:2.7s">3</span><span class="c" style="left:22%;top:6%;--r:6deg;--d:.9s">1</span><span class="b" style="left:76%;top:5%;--r:-7deg;--d:2.4s">+</span></div>
+  <div class="wrap">
+    <p class="eyebrow reveal">New from AmicaEd</p>
+    <h2 id="apps-title" class="reveal" style="--d:.1s">Meet Literacy Builder and Numeracy Builder</h2>
+    <p class="lede reveal" style="--d:.2s">Two apps for young students, built around short, focused practice. Coming to iOS and Android soon.</p>
+    <ul class="app-cards">
+      <li class="app-card reveal" style="--d:.15s">
+        <img class="app-icon pop" style="--d:.35s" src="media/literacy-app-icon.png" alt="Literacy Builder app icon: letter blocks A, B and C above an open book" width="400" height="400">
+        <h3>Literacy Builder</h3>
+        <p>Build words, sentences and stories, then type them.</p>
+        <p class="soon"><span>Coming soon</span><span>iOS</span><span>Android</span></p>
+        <a class="more" href="#literacy">See Literacy Builder <span aria-hidden="true">&darr;</span></a>
+      </li>
+      <li class="app-card reveal" style="--d:.3s">
+        <img class="app-icon pop" style="--d:.5s" src="media/numeracy-app-icon.png" alt="Numeracy Builder app icon: number blocks 1, 2 and 3 above an open book" width="400" height="400">
+        <h3>Numeracy Builder</h3>
+        <p>Count, order, build and solve across seven strands of number and maths.</p>
+        <p class="soon"><span>Coming soon</span><span>iOS</span><span>Android</span></p>
+        <a class="more" href="#numeracy">See Numeracy Builder <span aria-hidden="true">&darr;</span></a>
+      </li>
+    </ul>
+  </div>
+</section>
+
 <section class="block alt" id="activities">
   <div class="wrap">
 
     <!-- ============ LITERACY BUILDER ============ -->
     <div class="product" id="literacy">
-      <h2>Literacy Builder for young students</h2>
+      <div class="product-head"><img src="media/literacy-app-icon.png" alt="Literacy Builder app icon" width="400" height="400" loading="lazy"><h2>Literacy Builder for young students</h2></div>
       <p class="sub">Short, focused literacy practice for K-6 learners, read aloud in regional voicings.</p>
 
       <div class="feature">
@@ -293,7 +355,7 @@ footer.site a{font-weight:700}
 
     <!-- ============ NUMERACY BUILDER (same pattern; replace the [placeholders]) ============ -->
     <div class="product" id="numeracy">
-      <h2>Numeracy Builder for young students</h2>
+      <div class="product-head"><img src="media/numeracy-app-icon.png" alt="Numeracy Builder app icon" width="400" height="400" loading="lazy"><h2>Numeracy Builder for young students</h2></div>
       <p class="sub">Short, focused number practice built for K-6, apps coming to iOS and Android soon.</p>
 
       <div class="feature">
@@ -372,6 +434,12 @@ footer.site a{font-weight:700}
   });
   // if a promo video file is not uploaded yet, show the "coming soon" panel instead of an empty player
   document.querySelectorAll('.promo-frame video').forEach(function(v){var src=v.querySelector('source');if(src)src.addEventListener('error',function(){v.parentNode.classList.add('no-video');});});
+  // scroll-reveal for the apps introduction (content stays visible if scripting or IntersectionObserver is unavailable)
+  var rv=document.querySelectorAll('.reveal,.pop');
+  if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.2});
+    rv.forEach(function(el){io.observe(el);});
+  }else{rv.forEach(function(el){el.classList.add('in');});}
   var root=document.documentElement,btn=document.getElementById('rsBtn'),panel=document.getElementById('rsPanel');
   function apply(k,v){
     root.setAttribute('data-'+k,v);
