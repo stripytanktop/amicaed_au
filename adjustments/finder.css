@@ -75,3 +75,5 @@ footer.site .brand{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
 footer.site .logo img{height:1.8rem;display:inline-block;vertical-align:baseline;transform:translateY(.265rem)}
 footer.site small{font-size:.95rem;color:var(--muted)}footer.site a{font-weight:700}
 @media print{.site-header,.hero,footer.site,.skip{display:none!important}}
+
+.intro-steps{margin:.75rem 0;padding-left:1.25rem}.intro-steps li{margin:.3rem 0}.intro-note{display:block;color:var(--muted);font-size:.95em}
