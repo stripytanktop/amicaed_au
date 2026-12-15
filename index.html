@@ -116,6 +116,24 @@ footer.site a{font-weight:700}
 .tick-head+.ticks{margin-top:.75rem}
 .ticks li::before{content:"\2713";position:absolute;left:0;top:0;color:var(--teal-ink);font-weight:800}
 .product h3.look{font-size:1.25rem;font-weight:800;margin:2rem 0 .9rem}
+.feature{align-items:start}
+.badges{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.5rem;padding:0}
+.badges li{display:inline-flex;align-items:center;gap:.4rem;font-size:.92rem;font-weight:700;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.3rem .85rem}
+.badges li::before{content:"\2713";color:var(--teal-ink);font-weight:800}
+.badges li.key{background:var(--amber);border-color:var(--amber);color:var(--navy)}
+.badges li.key::before{color:var(--navy)}
+.tickcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem clamp(1.5rem,4vw,3rem);margin-top:1.75rem}
+.tickcols .tick-head{margin:0 0 .75rem}
+.tickcols .ticks{display:block;margin:0}
+.tickcols .ticks li{margin:0 0 .8rem}
+.ticks b{color:var(--text)}
+.parts.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.7rem 1rem}
+.parts.grid li{font-size:.95rem;line-height:1.4}
+.btn-notify{display:inline-block;font-weight:700;text-decoration:none;padding:.55rem 1.1rem;border-radius:10px;border:2px solid var(--navy);color:var(--navy);background:transparent}
+.btn-notify:hover{background:var(--navy);color:#fff}
+.app-card .priv{font-size:.9rem;font-weight:700;color:#fff}
+.app-card .priv::before{content:"\2713\00a0";color:var(--amber)}
+@media (prefers-color-scheme:dark){.btn-notify{border-color:var(--amber);color:var(--amber)}.btn-notify:hover{background:var(--amber);color:var(--navy)}}
 .shots{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
 .shots.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))}
 .shots figure{margin:0}
@@ -280,6 +298,7 @@ footer.site a{font-weight:700}
         <img class="app-icon pop" style="--d:.35s" src="media/literacy-app-icon.png" alt="Literacy Builder app icon: letter blocks A, B and C above an open book" width="400" height="400">
         <h3>Literacy Builder</h3>
         <p>Build words, sentences and stories, then type them.</p>
+        <p class="priv">No login. Nothing leaves the device.</p>
         <p class="soon"><span>Coming soon</span><span>iOS</span><span>Android</span></p>
         <a class="more" href="#literacy">See Literacy Builder <span aria-hidden="true">&darr;</span></a>
       </li>
@@ -287,6 +306,7 @@ footer.site a{font-weight:700}
         <img class="app-icon pop" style="--d:.5s" src="media/numeracy-app-icon.png" alt="Numeracy Builder app icon: number blocks 1, 2 and 3 above an open book" width="400" height="400">
         <h3>Numeracy Builder</h3>
         <p>Count, order, build and solve across seven strands of number and maths.</p>
+        <p class="priv">No login. Nothing leaves the device.</p>
         <p class="soon"><span>Coming soon</span><span>iOS</span><span>Android</span></p>
         <a class="more" href="#numeracy">See Numeracy Builder <span aria-hidden="true">&darr;</span></a>
       </li>
@@ -300,7 +320,8 @@ footer.site a{font-weight:700}
     <!-- ============ LITERACY BUILDER ============ -->
     <div class="product" id="literacy">
       <div class="product-head"><img src="media/literacy-app-icon.png" alt="Literacy Builder app icon" width="400" height="400" loading="lazy"><h2>Literacy Builder for young students</h2></div>
-<p class="sub">Short, focused literacy practice for younger learners, read aloud in recorded Australian, UK and US voices.</p>
+<p class="sub">Short, focused literacy practice for younger learners.</p>
+      <ul class="badges"><li class="key">No login. Nothing leaves the device</li><li>Recorded Australian, UK and US voices</li><li>Works offline</li></ul>
       <div class="feature">
         <figure class="promo">
           <div class="promo-frame">
@@ -320,23 +341,28 @@ footer.site a{font-weight:700}
             <li><strong>Sentence Build &amp; Type</strong>Drag words into the right order to build sentences.</li>
             <li><strong>Story Builder</strong>Plan and put together a story one sentence at a time. Word classes optionally highlighted.</li>
           </ul>
-          <p class="apps"><a href="mailto:support@amicaed.com.au?subject=Literacy%20Builder%20launch%20notification">Email us to hear when Literacy Builder launches</a></p>
+          <p class="apps"><a class="btn-notify" href="mailto:support@amicaed.com.au?subject=Literacy%20Builder%20launch%20notification">Email us to hear when Literacy Builder launches</a></p>
         </div>
       </div>
 
-      <h3 class="tick-head">For students</h3>
-      <ul class="ticks">
-        <li>Seven levels in each builder, from first sounds to longer, richer writing</li>
-        <li>Free play with encouraging feedback only, so students choose a level and go, with no pressure</li>
-        <li>Every word and sentence read aloud in a recorded Australian, UK or US voice, with a spoken cue at each new step</li>
-      </ul>
-
-      <h3 class="tick-head">For teachers</h3>
-      <ul class="ticks">
-        <li>Set up your class, then see a Class progress grid and export it as a CSV</li>
-        <li>Add your own words, sentences and stories (read by the device voice), and try any level in Test mode without touching a student&rsquo;s progress</li>
-        <li>Works offline. No accounts, and no student data leaves the device: students are only a nickname and an avatar</li>
-      </ul>
+      <div class="tickcols">
+        <div>
+          <h3 class="tick-head">For students</h3>
+          <ul class="ticks">
+          <li><b>Seven levels</b> in each builder, from first sounds to longer, richer writing</li>
+          <li><b>Free play, no pressure.</b> Students choose a level and go, with encouraging feedback only</li>
+          <li><b>Recorded Australian, UK and US voices</b> read every word and sentence, with a spoken cue at each new step</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="tick-head">For teachers</h3>
+          <ul class="ticks">
+          <li><b>No logins, no student data collected.</b> Students are only a nickname and an avatar. Everything stays on the device.</li>
+          <li><b>Class progress at a glance.</b> Set up your class, see a progress grid and export it as a CSV</li>
+          <li><b>Your content, your pace.</b> Add your own words, sentences and stories (read by the device voice), and use Test mode to try any level without touching a student&rsquo;s progress</li>
+          </ul>
+        </div>
+      </div>
 
       <h3 class="look">A look inside</h3>
       <ul class="shots four">
@@ -363,6 +389,7 @@ footer.site a{font-weight:700}
     <div class="product" id="numeracy">
       <div class="product-head"><img src="media/numeracy-app-icon.png" alt="Numeracy Builder app icon" width="400" height="400" loading="lazy"><h2>Numeracy Builder for young students</h2></div>
       <p class="sub">Short, focused number practice built for K-6.</p>
+      <ul class="badges"><li class="key">No login. Nothing leaves the device</li><li>Mapped to 5 regions</li><li>Recorded Australian, UK and US voices</li><li>Works offline</li></ul>
 
       <div class="feature">
         <figure class="promo">
@@ -378,7 +405,7 @@ footer.site a{font-weight:700}
         <div>
           <h3>Build number sense, one step at a time</h3>
           <p>Students count, order, build and solve using pictures, ten-frames, number lines, coins and clocks, then type their answers. Seven strands to work through:</p>
-          <ul class="parts compact">
+          <ul class="parts compact grid">
             <li><strong>Counting &amp; Place Value</strong>Counting, ordering, tens and ones, and decimals.</li>
             <li><strong>Operations</strong>Adding, subtracting, multiplying and dividing.</li>
             <li><strong>Fractions, Decimals &amp; Percentages</strong>Halves and quarters through to percentages.</li>
@@ -387,24 +414,29 @@ footer.site a{font-weight:700}
             <li><strong>Patterns &amp; Early Algebra</strong>Repeating patterns through to unknown numbers.</li>
             <li><strong>Data &amp; Chance</strong>Sorting, tally marks, graphs and chance.</li>
           </ul>
-          <p class="apps"><a href="mailto:support@amicaed.com.au?subject=Numeracy%20Builder%20launch%20notification">Email us to hear when Numeracy Builder launches</a></p>
+          <p class="apps"><a class="btn-notify" href="mailto:support@amicaed.com.au?subject=Numeracy%20Builder%20launch%20notification">Email us to hear when Numeracy Builder launches</a></p>
         </div>
       </div>
 
-      <h3 class="tick-head">For students</h3>
-      <ul class="ticks">
-        <li>Seven levels, from counting to 5 up to numbers beyond a million</li>
-        <li>Pictures and helpers fade as skills are mastered, with encouraging feedback only</li>
-        <li>Every question read aloud in a recorded Australian, UK or US voice</li>
-      </ul>
-
-      <h3 class="tick-head">For teachers</h3>
-      <ul class="ticks">
-        <li>Skill order, spelling, terms and currency match your region: Australia, New Zealand, England, the US and Canada</li>
-        <li>A Class progress grid shows each student against the usual year level for your region, and exports as a CSV</li>
-        <li>Unlock levels for a student, hide the strands you don&rsquo;t need, or try any skill in Test mode</li>
-        <li>Works offline. No accounts, and no student data leaves the device: students are only a nickname and an avatar</li>
-      </ul>
+      <div class="tickcols">
+        <div>
+          <h3 class="tick-head">For students</h3>
+          <ul class="ticks">
+          <li><b>Seven levels</b>, from counting to 5 up to numbers beyond a million</li>
+          <li><b>Support that fades.</b> Pictures and helpers fall away as skills are mastered, with encouraging feedback only</li>
+          <li><b>Recorded Australian, UK and US voices</b> read every question aloud</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="tick-head">For teachers</h3>
+          <ul class="ticks">
+          <li><b>No logins, no student data collected.</b> Students are only a nickname and an avatar. Everything stays on the device.</li>
+          <li><b>Matches your region.</b> Skill order, spelling, terms and currency for Australia, New Zealand, England, the US and Canada</li>
+          <li><b>Progress against year levels.</b> A grid shows each student against the usual year level for your region, and exports as a CSV</li>
+          <li><b>Full control.</b> Unlock levels for a student, hide strands you don&rsquo;t need, or try any skill in Test mode</li>
+          </ul>
+        </div>
+      </div>
 
       <h3 class="look">A look inside</h3>
       <ul class="shots four">
