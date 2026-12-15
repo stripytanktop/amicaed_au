@@ -48,7 +48,7 @@ main{max-width:1080px;margin:24px auto;padding:0 20px 80px} .intro{background:wh
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 html[data-size="2"]{font-size:112.5%}html[data-size="3"]{font-size:125%}
 html[data-space="wide"] body{line-height:1.95;letter-spacing:.03em;word-spacing:.12em}
-h1,h2,h3,h4{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;line-height:1.15}
+h1,h2,h3,h4{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;line-height:1.15}
 .wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
 .skip{position:absolute;left:-999px;top:0;background:var(--navy);color:#fff;padding:.6rem 1rem;z-index:30}.skip:focus{left:1rem;top:1rem}
 .site-header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1rem 0}
